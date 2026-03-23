@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useProgress } from '@/hooks/useProgress';
-import { Flame, Trophy, BookOpen } from 'lucide-react';
+import { Flame, Trophy, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: BookOpen },
-  { href: '/contrastive', label: 'Practice', icon: Flame },
-  { href: '/verbs', label: 'Verbs', icon: Trophy },
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/verbs', label: 'Irregular Verbs', icon: Trophy },
 ];
 
 export function Navbar() {
