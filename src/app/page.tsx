@@ -1,65 +1,162 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import Link from 'next/link';
+import { 
+  GitCompareArrows, 
+  BookOpen, 
+  Lightbulb, 
+  ArrowRight,
+  Sparkles,
+  Target,
+  Zap
+} from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useProgress } from '@/hooks/useProgress';
+
+const exercises = [
+  {
+    id: 'contrastive',
+    title: 'Contrastive Challenges',
+    description: 'Pit tenses against each other using time triggers. Learn when to use Simple Past vs Present Perfect.',
+    icon: GitCompareArrows,
+    href: '/contrastive',
+    color: 'text-orange-500',
+    bgColor: 'bg-orange-500/10',
+    borderColor: 'border-orange-500/30',
+  },
+  {
+    id: 'narrative',
+    title: 'Narrative Storytelling',
+    description: 'Fill in the blanks of engaging stories. Toggle between Simple Past and Past Continuous.',
+    icon: BookOpen,
+    href: '/narrative',
+    color: 'text-cyan-400',
+    bgColor: 'bg-cyan-400/10',
+    borderColor: 'border-cyan-400/30',
+  },
+  {
+    id: 'contextual',
+    title: 'Contextual Logic',
+    description: 'Predict the future using Simple Future vs Future Continuous. See how context changes meaning.',
+    icon: Lightbulb,
+    href: '/contextual',
+    color: 'text-rose-500',
+    bgColor: 'bg-rose-500/10',
+    borderColor: 'border-rose-500/30',
+  },
+];
+
+const features = [
+  { icon: Target, label: '60+ Irregular Verbs' },
+  { icon: Zap, label: 'Instant Feedback' },
+  { icon: Sparkles, label: 'Progress Tracking' },
+];
+
+export default function HomePage() {
+  const { progress, isLoaded } = useProgress();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-[calc(100vh-4rem)]">
+      <section className="relative py-20 px-4">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary border border-border mb-8 animate-fade-in">
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm text-muted-foreground">Master English Tenses</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up" style={{ fontFamily: 'var(--font-heading)' }}>
+            The <span className="text-primary">Tense</span> Navigator
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-12 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+            Move past simple memorization. Learn how different tenses interact in real-world contexts through interactive exercises.
           </p>
+
+          <div className="flex flex-wrap justify-center gap-4 mb-16 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            {features.map((feature, i) => (
+              <div key={i} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 border border-border">
+                <feature.icon className="w-4 h-4 text-primary" />
+                <span className="text-sm">{feature.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {isLoaded && progress.totalScore > 0 && (
+            <div className="mb-12 animate-scale-in">
+              <div className="inline-flex items-center gap-6 px-6 py-3 rounded-xl bg-card border border-border">
+                <div className="flex items-center gap-2">
+                  <Target className="w-5 h-5 text-primary" />
+                  <span className="text-lg font-semibold">{progress.totalScore} pts</span>
+                </div>
+                <div className="w-px h-6 bg-border" />
+                <div className="flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-orange-500" />
+                  <span className="text-lg font-semibold">{progress.bestStreak} best streak</span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="py-16 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12" style={{ fontFamily: 'var(--font-heading)' }}>
+            Choose Your Practice
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            {exercises.map((exercise, i) => (
+              <Link key={exercise.id} href={exercise.href}>
+                <Card 
+                  className={`h-full card-glow cursor-pointer border ${exercise.borderColor} bg-card/50 backdrop-blur hover:bg-card transition-all duration-300 hover:-translate-y-1`}
+                  style={{ animationDelay: `${i * 0.1}s` }}
+                >
+                  <CardHeader>
+                    <div className={`w-12 h-12 rounded-xl ${exercise.bgColor} flex items-center justify-center mb-4`}>
+                      <exercise.icon className={`w-6 h-6 ${exercise.color}`} />
+                    </div>
+                    <CardTitle className="text-xl" style={{ fontFamily: 'var(--font-heading)' }}>
+                      {exercise.title}
+                    </CardTitle>
+                    <CardDescription className="text-muted-foreground">
+                      {exercise.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className={`flex items-center gap-2 text-sm font-medium ${exercise.color}`}>
+                      Start Practice
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="py-16 px-4">
+        <div className="max-w-4xl mx-auto">
+          <Card className="bg-gradient-to-br from-primary/10 via-card to-cyan-500/10 border-border">
+            <CardContent className="p-8 text-center">
+              <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+                Ready to Master Irregular Verbs?
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+                Browse our complete reference of 70+ irregular verbs. Search, filter, and practice at your own pace.
+              </p>
+              <Link 
+                href="/verbs"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
+              >
+                <BookOpen className="w-4 h-4" />
+                View Verb Reference
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
     </div>
   );
 }
